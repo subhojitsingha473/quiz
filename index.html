@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate IQ Test</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#1d3557,#457b9d);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:rgb(229, 14, 14);
+}
+
+.card{
+width:700px;
+max-width:90%;
+background:rgb(24, 161, 17);
+color:#222;
+padding:35px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.3);
+}
+
+.progress{
+width:100%;
+height:12px;
+background:#ddd;
+border-radius:20px;
+margin-bottom:25px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#e5f502;
+transition:.4s;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+.option{
+display:block;
+width:100%;
+padding:15px;
+margin:12px 0;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#000000;
+cursor:pointer;
+transition:.2s;
+}
+
+.option:hover{
+background:#4CAF50;
+color:white;
+}
+
+#loading{
+display:none;
+text-align:center;
+}
+
+.spinner{
+margin:20px auto;
+width:80px;
+height:80px;
+border:8px solid #ddd;
+border-top:8px solid #4CAF50;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+100%{transform:rotate(360deg);}
+}
+
+#result{
+display:none;
+text-align:center;
+}
+
+.result{
+font-size:40px;
+margin:20px 0;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#4CAF50;
+color:white;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div id="quiz">
+<h2 id="question"></h2>
+<div id="answers"></div>
+</div>
+
+<div id="loading">
+<h2>Analyzing Your IQ...</h2>
+
+<div class="spinner"></div>
+
+<p>Please wait...</p>
+</div>
+
+<div id="result">
+
+<div class="result">🐒</div>
+
+<h1>Congratulations!</h1>
+
+<h2>Your IQ has been analyzed.</h2>
+
+<h1 style="color:#4CAF50;">Official Result</h1>
+
+<h2>You are a Dirty piggy😂</h2>
+
+<p>🍌 Reward: Unlimited food for my piggy</p>
+
+<br>
+
+<button onclick="location.reload()">Try Again</button>
+
+</div>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+q:"2 + 2 = ?",
+a:["4","5","7","10"]
+},
+
+{
+q:"Capital of India?",
+a:["New Delhi","Mumbai","Kolkata","Chennai"]
+},
+
+{
+q:"Which animal says Meow?",
+a:["Cat","Dog","Tiger","Cow"]
+},
+
+{
+q:"How many days are there in a week?",
+a:["7","5","9","12"]
+},
+
+{
+q:"Which planet do we live on?",
+a:["Earth","Mars","Jupiter","Venus"]
+}
+
+];
+
+let current=0;
+
+const question=document.getElementById("question");
+const answers=document.getElementById("answers");
+const bar=document.getElementById("bar");
+
+function loadQuestion(){
+
+bar.style.width=((current)/quiz.length)*100+"%";
+
+question.innerHTML="Question "+(current+1)+" of "+quiz.length+"<br><br>"+quiz[current].q;
+
+answers.innerHTML="";
+
+quiz[current].a.forEach(ans=>{
+
+let btn=document.createElement("button");
+
+btn.className="option";
+
+btn.innerHTML=ans;
+
+btn.onclick=next;
+
+answers.appendChild(btn);
+
+});
+
+}
+
+function next(){
+
+current++;
+
+if(current<quiz.length){
+
+loadQuestion();
+
+}
+else{
+
+bar.style.width="100%";
+
+document.getElementById("quiz").style.display="none";
+
+document.getElementById("loading").style.display="block";
+
+setTimeout(()=>{
+
+document.getElementById("loading").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+},4000);
+
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
